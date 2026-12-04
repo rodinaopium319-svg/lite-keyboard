@@ -101,6 +101,8 @@ public class I extends InputMethodService {
     void key(String k) {
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return;
+        char c0 = k.charAt(0);
+        if (k.length() == 1 && c0 != '⌫' && c0 != '↵' && c0 != '_') { ic.commitText(k, 1); return; }
         if (k.equals("⌫")) {
             ic.deleteSurroundingText(1, 0);
             h.removeCallbacks(rep);
